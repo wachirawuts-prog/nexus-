@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<title>NEXUS AI OS — Personal Edition</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#68738a;--blue:#4258d6;--tint:#eef1ff;--line:#e5e9f2;--green:#16845b;--amber:#8a5a00;--amberbg:#fff4d6;--red:#b83227}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Sarabun","Segoe UI",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+header{background:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;gap:10px;align-items:center}.logo{background:var(--blue);color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:18px}
+h1{font-size:17px;margin:0;line-height:1.2}small,.muted{color:var(--muted)}small{font-size:12px}
+.gear{border:1px solid var(--line);background:#fff;border-radius:12px;width:42px;height:42px;font-size:18px}
+main{max-width:850px;margin:auto;padding:16px}
+h2{font-size:19px;margin:0}h3{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:left;font:inherit;color:var(--ink);display:block;width:100%}
+.tile b{display:block;font-size:22px;line-height:1.3;margin-top:2px}.tile .lb{font-size:13px;color:var(--muted)}.tile .sb{font-size:12px;color:var(--muted)}
+.bad{color:var(--red)!important}.ok{color:var(--green)!important}
+.hello{margin:2px 0 14px}.hello h2{font-size:22px}
+.banner{background:var(--amberbg);color:var(--amber);border-radius:12px;padding:11px 13px;margin-bottom:12px;font-size:14px}
+.badge{display:inline-block;background:var(--amberbg);color:var(--amber);border-radius:8px;padding:1px 8px;font-size:12px;margin-left:6px;vertical-align:middle}
+.chead{display:flex;gap:12px;align-items:center;margin-bottom:14px}.ic{background:var(--tint);border-radius:14px;width:46px;height:46px;display:grid;place-items:center;font-size:23px;flex:none}
+.chead p{margin:0;font-size:13px}
+.soon{font-size:12px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px;padding:9px 12px;margin-bottom:14px}
+.menu{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;font:inherit;color:var(--ink);padding:11px 0;border-bottom:1px solid var(--line)}.menu:last-child{border:0}
+.menu .ic{width:40px;height:40px;font-size:20px}.menu div b{display:block}.menu div span{font-size:13px;color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--blue);border-radius:6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px;margin:5px 0 10px}textarea{min-height:80px}
+button.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;min-height:44px}
+button.secondary{background:var(--tint);color:var(--blue);border:0;border-radius:10px;padding:9px 12px;font:inherit;min-height:40px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.tag{font-size:12px;color:var(--muted)}.done{text-decoration:line-through;color:#8992a5}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;gap:2px;overflow-x:auto;background:#fff;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;min-width:68px;border:0;background:none;border-radius:12px;padding:6px 8px;font:inherit;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center}
+nav button span{font-size:20px;line-height:1.3}nav button.on{background:var(--tint);color:var(--blue);font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">N</div><div><h1>NEXUS AI OS</h1><small>Personal Edition · ศูนย์บัญชาการชีวิตส่วนตัว</small></div></div><button class="gear" onclick="go('settings')" aria-label="ตั้งค่าและสำรองข้อมูล">⚙️</button></header>
+<main id="app"></main>
+<footer>ข้อมูลบันทึกไว้ในอุปกรณ์นี้ · ไม่มีการเชื่อมต่อธนาคารหรือ AI API</footer>
+<nav id="nav"></nav>
+<script>
+const KEY="nexus-personal-v3";
+const centers=[
+{id:"life",n:"Life",icon:"🗓️",t:"Life Center",s:"งานประจำวัน ตารางเวลา และกิจวัตร",soon:"ตารางเวลา และกิจวัตรประจำวัน"},
+{id:"finance",n:"Finance",icon:"💰",t:"Finance Center",s:"รายรับ รายจ่าย เงินออม และการลงทุน",soon:"หมวดหมู่ค่าใช้จ่าย พอร์ตการลงทุน และสรุปรายเดือน"},
+{id:"growth",n:"Growth",icon:"📚",t:"Growth Center",s:"การเรียนรู้ หนังสือ ภาษา และทักษะ",soon:"ตัวติดตามหนังสือ ภาษา และทักษะ"},
+{id:"business",n:"Business",icon:"🤝",t:"Business Center",s:"ลูกค้าประกัน การติดตามลูกค้า และงานขาย",soon:"ขั้นตอนการขาย (Pipeline) และบันทึกการสนทนา"},
+{id:"health",n:"Health",icon:"💪",t:"Health Center",s:"ออกกำลังกาย น้ำหนัก และการนอน",soon:"กราฟน้ำหนัก/การนอน และแผนออกกำลังกาย"},
+{id:"goals",n:"Goal",icon:"🎯",t:"Goal Center",s:"เป้าหมายระยะสั้นและระยะยาว",soon:"แยกเป้าหมายเป็นงานย่อย (Milestone) และกำหนดเวลา"},
+{id:"assistant",n:"AI",icon:"✨",t:"AI Assistant",s:"ผู้ช่วยวิเคราะห์และวางแผน",soon:"สร้างคำถามสำเร็จรูปสำหรับนำไปถาม Claude"}];
+const blank={tasks:[],finance:[],growth:[],clients:[],health:[],goals:[],notes:[]};
+let data={...blank,...JSON.parse(localStorage.getItem(KEY)||"{}")};
+let page="home",demo=false;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nav=document.getElementById("nav"),app=document.getElementById("app");
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const baht=n=>(+n||0).toLocaleString("th-TH")+" ฿";
+const demoData=()=>({tasks:[{id:1,title:"ตัวอย่าง: ทบทวนแผนประจำสัปดาห์",date:day(),done:true},{id:2,title:"ตัวอย่าง: ออกกำลังกายช่วงเย็น",date:day(),done:false},{id:3,title:"ตัวอย่าง: เตรียมเอกสารนัดลูกค้า",date:day(-1),done:false}],
+finance:[{id:1,type:"รายรับ",amount:30000,memo:"ตัวอย่าง: รายได้",date:day()},{id:2,type:"รายจ่าย",amount:12500,memo:"ตัวอย่าง: ค่าใช้จ่าย",date:day()},{id:3,type:"ลงทุน/ออม",amount:5000,memo:"ตัวอย่าง: เงินออม",date:day()}],
+growth:[{id:1,title:"ตัวอย่าง: ฝึกภาษา",time:"30 นาที"}],notes:[],
+clients:[{id:1,name:"ตัวอย่าง: ลูกค้า A",status:"รอติดตาม",date:day()},{id:2,name:"ตัวอย่าง: ลูกค้า B",status:"ติดต่อแล้ว",date:day(-2)}],
+health:[{id:1,activity:"ตัวอย่าง: ดึงข้อ",minutes:"20",weight:"70",sleep:"7",date:"ตัวอย่าง"}],
+goals:[{id:1,title:"ตัวอย่าง: เป้าหมายเงินออม",progress:40},{id:2,title:"ตัวอย่าง: อ่านหนังสือ 12 เล่ม",progress:25}]});
+const sum=(a,f)=>a.filter(f).reduce((s,x)=>s+(+x.amount||0),0);
+function go(p){page=p;render();window.scrollTo(0,0)}
+function addItem(k,obj){data[k].unshift({id:Date.now(),...obj});save();render()}
+function remove(k,id){data[k]=data[k].filter(x=>x.id!==id);save();render()}
+function toggleTask(id,v){const x=data.tasks.find(x=>x.id===id);if(x)x.done=v;save();render()}
+function list(k,fn){return data[k].length?data[k].map(x=>`<div class="item">${fn(x)} <button class="secondary" onclick="remove('${k}',${x.id})">ลบ</button></div>`).join(""):'<p class="muted">ยังไม่มีข้อมูล เริ่มเพิ่มรายการแรกได้เลย</p>'}
+function form(fields,button,handler){return `<form onsubmit="${handler};return false">${fields}<button class="primary">${button}</button></form>`}
+const head=id=>{const c=centers.find(c=>c.id===id);return `<div class="chead"><div class="ic">${c.icon}</div><div><h2>${c.t}</h2><p class="muted">${c.s}</p></div></div>`};
+const soon=id=>`<div class="soon">ยังไม่เปิดใช้: ${centers.find(c=>c.id===id).soon}</div>`;
+const tile=(p,label,val,sub,cls="")=>`<button class="tile" onclick="go('${p}')"><span class="lb">${label}</span><b class="${cls}">${val}</b><span class="sb">${sub}</span></button>`;
+const views={
+home(){
+const d=demo?demoData():data,t=day(),B=demo?'<span class="badge">ข้อมูลทดลอง</span>':"";
+const due=d.tasks.filter(x=>!x.done&&x.date&&x.date<=t),undated=d.tasks.filter(x=>!x.done&&!x.date).length;
+const todayAll=d.tasks.filter(x=>x.date===t),todayDone=todayAll.filter(x=>x.done).length;
+const inc=sum(d.finance,x=>x.type==="รายรับ"),out=sum(d.finance,x=>x.type==="รายจ่าย"),sv=sum(d.finance,x=>x.type==="ลงทุน/ออม"),bal=inc-out;
+const avg=d.goals.length?Math.round(d.goals.reduce((s,g)=>s+(+g.progress||0),0)/d.goals.length):null;
+const over=d.clients.filter(c=>c.date&&c.date<t).length,dueC=d.clients.filter(c=>c.date===t).length;
+const h=d.health[0],empty=!Object.keys(blank).some(k=>data[k].length);
+const dt=new Date().toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+return `<div class="hello"><small>${dt}</small><h2>ภาพรวมชีวิตของคุณ${B}</h2></div>
+${demo?'<div class="banner">ตัวเลขทั้งหมดในหน้านี้เป็นข้อมูลทดลอง ไม่ได้บันทึกในเครื่อง และไม่ปะปนกับข้อมูลจริงของคุณ <button class="secondary" onclick="demo=false;render()">ปิดข้อมูลทดลอง</button></div>':empty?'<div class="card"><h3>ยังไม่มีข้อมูลจริง</h3><p class="muted">เลือกศูนย์จากแถบเมนูด้านล่างเพื่อเริ่มบันทึก หรือดูตัวอย่างหน้าตา Dashboard ก่อน</p><button class="secondary" onclick="demo=true;render()">ดูตัวอย่างข้อมูลทดลอง</button></div>':""}
+<div class="grid">
+${tile("life","🗓️ งานวันนี้",todayAll.length?todayDone+"/"+todayAll.length:"—",due.length?`ถึงกำหนด/เกิน ${due.length} งาน`:"ไม่มีงานค้างตามกำหนด")}
+${tile("goals","🎯 เป้าหมาย",avg===null?"—":avg+"%",d.goals.length?`เฉลี่ย ${d.goals.length} เป้าหมาย`:"ยังไม่ตั้งเป้าหมาย")}
+${tile("finance","💰 คงเหลือ",baht(bal),`ออม/ลงทุน ${baht(sv)}`,bal<0?"bad":"")}
+${tile("business","🤝 ติดตามลูกค้า",over+dueC,`เกินกำหนด ${over} · วันนี้ ${dueC}`,over?"bad":"")}
+${tile("health","💪 สุขภาพ",h&&h.weight?h.weight+" กก.":"—",h&&h.sleep?`นอนล่าสุด ${esc(h.sleep)} ชม.`:"ยังไม่มีบันทึก")}
+${tile("growth","📚 การเรียนรู้",d.growth.length+d.notes.length,`แผนเรียน ${d.growth.length} · โน้ต ${d.notes.length}`)}
+</div>
+<div class="card"><h3>งานวันนี้${B}</h3>${due.length?due.slice(0,5).map(x=>`<div class="item"><label><input style="width:auto" type="checkbox" ${demo?"disabled":`onchange="toggleTask(${x.id},this.checked)"`}> ${esc(x.title)}</label><div class="tag ${x.date<t?"bad":""}">${x.date<t?"เกินกำหนด · ":""}${esc(x.date)}</div></div>`).join(""):'<p class="muted">วันนี้ไม่มีงานที่ถึงกำหนด</p>'}${undated?`<p class="tag">งานไม่กำหนดวันอีก ${undated} รายการ</p>`:""}<button class="secondary" onclick="go('life')">ไปที่ Life Center</button></div>
+<div class="card"><h3>ความคืบหน้าเป้าหมาย${B}</h3>${d.goals.length?d.goals.slice(0,3).map(g=>`<div class="item"><div class="row"><b>${esc(g.title)}</b><span>${+g.progress||0}%</span></div><div class="bar"><i style="width:${+g.progress||0}%"></i></div></div>`).join(""):'<p class="muted">ยังไม่มีเป้าหมาย</p>'}<button class="secondary" onclick="go('goals')">ไปที่ Goal Center</button></div>
+<div class="card"><h3>เมนูหลัก</h3>${centers.map(c=>`<button class="menu" onclick="go('${c.id}')"><div class="ic">${c.icon}</div><div><b>${c.t}</b><span>${c.s}</span></div></button>`).join("")}</div>`},
+life(){return head("life")+soon("life")+`<h3>งานที่ต้องทำ</h3>${form('<input id="t" placeholder="ชื่องานหรือสิ่งที่ต้องทำ" required><input id="td" type="date">',"เพิ่มงาน","addItem('tasks',{title:t.value,date:td.value,done:false})")}${list("tasks",x=>`<label><input style="width:auto" type="checkbox" ${x.done?'checked':''} onchange="toggleTask(${x.id},this.checked)"> <span class="${x.done?'done':''}">${esc(x.title)}</span></label><div class="tag">${esc(x.date||"ไม่กำหนดวัน")}</div>`)}`},
+finance(){const i=sum(data.finance,x=>x.type==="รายรับ"),o=sum(data.finance,x=>x.type==="รายจ่าย");return head("finance")+soon("finance")+`<div class="grid"><div class="card">รายรับ<b style="display:block;font-size:22px">${baht(i)}</b></div><div class="card">รายจ่าย<b style="display:block;font-size:22px">${baht(o)}</b></div><div class="card">คงเหลือ<b style="display:block;font-size:22px">${baht(i-o)}</b></div></div>${form('<select id="ft"><option>รายรับ</option><option>รายจ่าย</option><option>ลงทุน/ออม</option></select><input id="fa" type="number" min="0" placeholder="จำนวนเงิน (บาท)" required><input id="fm" placeholder="รายละเอียด" required><input id="fd" type="date">',"บันทึกรายการ","addItem('finance',{type:ft.value,amount:+fa.value,memo:fm.value,date:fd.value})")}${list("finance",x=>`<b>${esc(x.type)} · ${baht(x.amount)}</b><div>${esc(x.memo)} <span class="tag">${esc(x.date)}</span></div>`)}`},
+growth(){return head("growth")+soon("growth")+`<h3>แผนการเรียน</h3>${form('<input id="gt" placeholder="หัวข้อที่ต้องการเรียน" required><input id="gm" placeholder="เวลาที่ตั้งใจเรียน เช่น 30 นาที">',"เพิ่มแผนเรียน","addItem('growth',{title:gt.value,time:gm.value})")}${list("growth",x=>`<b>${esc(x.title)}</b><div class="tag">${esc(x.time)}</div>`)}<h3 style="margin-top:22px">คลังความรู้</h3>${form('<input id="nt" placeholder="หัวข้อ" required><textarea id="nb" placeholder="บันทึกความรู้หรือไอเดีย"></textarea>',"บันทึกโน้ต","addItem('notes',{title:nt.value,body:nb.value})")}${list("notes",x=>`<b>${esc(x.title)}</b><p>${esc(x.body)}</p>`)}`},
+business(){return head("business")+soon("business")+`<p class="muted">หลีกเลี่ยงการบันทึกเลขบัตรประชาชน เลขกรมธรรม์ หรือข้อมูลสุขภาพลูกค้า</p>${form('<input id="cn" placeholder="ชื่อเล่น/รหัสลูกค้า" required><input id="cs" placeholder="สถานะ เช่น ติดต่อแล้ว / รอติดตาม"><input id="cd" type="date">',"เพิ่มลูกค้า","addItem('clients',{name:cn.value,status:cs.value,date:cd.value})")}${list("clients",x=>`<b>${esc(x.name)}</b><div>${esc(x.status)} · <span class="tag">ติดตาม ${esc(x.date)}</span></div>`)}`},
+health(){return head("health")+soon("health")+form('<input id="ha" placeholder="กิจกรรม เช่น ดึงข้อ / ปั่นจักรยาน" required><input id="hm" type="number" placeholder="นาที"><input id="hw" type="number" step=".1" placeholder="น้ำหนัก (กก.)"><input id="hs" type="number" step=".5" placeholder="ชั่วโมงนอน">',"บันทึกสุขภาพ","addItem('health',{activity:ha.value,minutes:hm.value,weight:hw.value,sleep:hs.value,date:new Date().toLocaleDateString('th-TH')})")+list("health",x=>`<b>${esc(x.activity)}</b><div class="tag">${esc(x.minutes)} นาที · ${esc(x.weight)} กก. · นอน ${esc(x.sleep)} ชม. · ${esc(x.date)}</div>`)},
+goals(){return head("goals")+soon("goals")+form('<input id="gl" placeholder="ชื่อเป้าหมาย" required><input id="gp" type="number" min="0" max="100" placeholder="ความคืบหน้า (%)">',"เพิ่มเป้าหมาย","addItem('goals',{title:gl.value,progress:Math.min(100,Math.max(0,+gp.value||0))})")+list("goals",x=>`<b>${esc(x.title)}</b><div>${x.progress}%</div><div class="bar"><i style="width:${+x.progress||0}%"></i></div>`)},
+assistant(){return head("assistant")+soon("assistant")+`<div class="card"><p>ผู้ช่วยออฟไลน์นี้ยังไม่ใช่ Claude AI และไม่เชื่อมต่ออินเทอร์เน็ต</p><p>คุณสามารถคัดลอกสรุปข้อมูลไปถาม Claude ในแชตแยกได้</p><button class="primary" onclick="copySummary()">คัดลอกสรุปข้อมูลสำหรับ Claude</button><p id="copied" class="tag"></p></div>`},
+settings(){return `<div class="chead"><div class="ic">⚙️</div><div><h2>ตั้งค่าและสำรองข้อมูล</h2></div></div><div class="card"><h3>ส่งออกข้อมูลสำรอง</h3><p class="muted">ดาวน์โหลดข้อมูลทั้งหมดเป็นไฟล์ JSON เก็บไว้ในที่ปลอดภัย</p><button class="primary" onclick="exportData()">ส่งออกข้อมูล</button></div><div class="card"><h3>นำเข้าข้อมูล</h3><input id="importFile" type="file" accept=".json,application/json"><button class="primary" onclick="importData()">นำเข้าไฟล์ JSON</button></div><div class="card"><button class="secondary" onclick="if(confirm('ลบข้อมูลทั้งหมดในอุปกรณ์นี้?')){localStorage.removeItem('${KEY}');location.reload()}">ล้างข้อมูลทั้งหมด</button></div>`}};
+function render(){
+nav.innerHTML=[["home","🏠","หน้าหลัก"],...centers.map(c=>[c.id,c.icon,c.n])].map(([p,i,t])=>`<button class="${p===page?'on':''}" onclick="go('${p}')"><span>${i}</span>${t}</button>`).join("");
+app.innerHTML=(views[page]||views.home)();
+const on=nav.querySelector(".on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
+}
+function exportData(){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=u;a.download="NEXUS-backup.json";a.click();URL.revokeObjectURL(u)}
+function importData(){let f=document.getElementById("importFile").files[0];if(!f)return alert("เลือกไฟล์ JSON ก่อน");let r=new FileReader();r.onload=()=>{try{data={...blank,...JSON.parse(r.result)};save();render();alert("นำเข้าข้อมูลสำเร็จ")}catch(e){alert("ไฟล์ไม่ถูกต้อง")}};r.readAsText(f)}
+function copySummary(){let s="สรุป NEXUS AI OS\n"+JSON.stringify(data,null,2);if(navigator.clipboard){navigator.clipboard.writeText(s).then(()=>document.getElementById("copied").textContent="คัดลอกแล้ว").catch(()=>prompt("คัดลอกข้อความนี้",s))}else prompt("คัดลอกข้อความนี้",s)}
+render();
+</script>
+</body>
+</html>
